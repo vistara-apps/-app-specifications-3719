@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 220 13% 9%;
+    --text: 0 0% 98%;
+    --accent: 47 100% 50%;
+    --danger: 0 84% 60%;
+    --primary: 142 76% 36%;
+    --success: 142 76% 36%;
+    --surface: 220 13% 13%;
+    --warning: 38 92% 50%;
+    --text-muted: 0 0% 65%;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: hsl(var(--bg));
+    color: hsl(var(--text));
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .frame-container {
+    max-width: 350px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background-color: hsl(var(--bg));
+  }
+
+  .vault-card {
+    background-color: hsl(var(--surface));
+    border: 1px solid hsl(220, 13%, 20%);
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vault-card:hover {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 24px hsla(142, 76%, 36%, 0.2);
+  }
+
+  .risk-badge {
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .risk-safe {
+    background-color: hsla(142, 76%, 36%, 0.2);
+    color: hsl(var(--success));
+  }
+
+  .risk-caution {
+    background-color: hsla(38, 92%, 50%, 0.2);
+    color: hsl(var(--warning));
+  }
+
+  .risk-high {
+    background-color: hsla(0, 84%, 60%, 0.2);
+    color: hsl(var(--danger));
+  }
+
+  .btn-primary {
+    background-color: hsl(var(--primary));
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 150ms;
+  }
+
+  .btn-primary:hover {
+    background-color: hsl(142, 76%, 32%);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: hsl(var(--text-muted));
+    border: 1px solid hsl(220, 13%, 20%);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 150ms;
+  }
+
+  .btn-secondary:hover {
+    border-color: hsl(var(--primary));
+    color: hsl(var(--text));
+  }
+}
