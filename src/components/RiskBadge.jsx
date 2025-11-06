@@ -42,8 +42,8 @@ export function RiskBadge({ tier }) {
   const Icon = config.icon;
 
   return (
-    <span className={`risk-badge ${config.className}`}>
-      <span>{config.emoji}</span>
+    <span className={`risk-badge ${config.className} animate-pulse-glow`}>
+      <Icon size={12} strokeWidth={3} />
       <span>{config.label}</span>
     </span>
   );

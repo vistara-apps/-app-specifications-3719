@@ -4,15 +4,18 @@
 
 @layer base {
   :root {
-    --bg: 220 13% 9%;
-    --text: 0 0% 98%;
-    --accent: 47 100% 50%;
-    --danger: 0 84% 60%;
-    --primary: 142 76% 36%;
-    --success: 142 76% 36%;
-    --surface: 220 13% 13%;
-    --warning: 38 92% 50%;
-    --text-muted: 0 0% 65%;
+    --bg: 260 40% 5%;
+    --text: 180 100% 95%;
+    --accent: 320 100% 60%;
+    --danger: 0 100% 65%;
+    --primary: 180 100% 50%;
+    --success: 150 100% 50%;
+    --surface: 260 35% 10%;
+    --warning: 45 100% 60%;
+    --text-muted: 180 50% 70%;
+    --neon-purple: 280 100% 60%;
+    --neon-pink: 330 100% 65%;
+    --neon-blue: 200 100% 60%;
   }
 
   * {
@@ -24,12 +27,70 @@
     padding: 0;
     background-color: hsl(var(--bg));
     color: hsl(var(--text));
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: 'Courier New', 'Consolas', monospace;
     line-height: 1.7;
+    position: relative;
+  }
+
+  /* Retro Grid Background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      linear-gradient(hsla(180, 100%, 50%, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsla(180, 100%, 50%, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Scanline Effect */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      hsla(180, 100%, 50%, 0.02) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 1;
+    animation: scan 8s linear infinite;
   }
 
   #root {
     min-height: 100vh;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--surface));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+    box-shadow: 0 0 10px hsl(var(--primary));
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent));
+    box-shadow: 0 0 15px hsl(var(--accent));
   }
 }
 
@@ -38,75 +99,274 @@
     max-width: 350px;
     margin: 0 auto;
     min-height: 100vh;
-    background-color: hsl(var(--bg));
+    background: linear-gradient(
+      180deg,
+      hsla(260, 40%, 5%, 0.95) 0%,
+      hsla(260, 35%, 8%, 0.95) 100%
+    );
+    box-shadow: 
+      0 0 100px hsla(180, 100%, 50%, 0.1),
+      inset 0 0 100px hsla(280, 100%, 60%, 0.05);
+    position: relative;
   }
 
+  /* Retro Futuristic Vault Card */
   .vault-card {
-    background-color: hsl(var(--surface));
-    border: 1px solid hsl(220, 13%, 20%);
+    background: linear-gradient(
+      135deg,
+      hsla(260, 35%, 12%, 0.9) 0%,
+      hsla(260, 35%, 10%, 0.9) 100%
+    );
+    border: 2px solid hsla(180, 100%, 50%, 0.3);
     border-radius: 12px;
     padding: 16px;
-    transition: all 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: all 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+      0 4px 16px hsla(180, 100%, 50%, 0.15),
+      inset 0 1px 0 hsla(180, 100%, 50%, 0.1);
+  }
+
+  /* Animated border glow */
+  .vault-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(
+      45deg,
+      hsl(180, 100%, 50%),
+      hsl(280, 100%, 60%),
+      hsl(320, 100%, 60%),
+      hsl(180, 100%, 50%)
+    );
+    border-radius: 12px;
+    opacity: 0;
+    transition: opacity 350ms;
+    z-index: -1;
+    filter: blur(10px);
+  }
+
+  .vault-card:hover::before {
+    opacity: 0.6;
+    animation: glow-pulse 2s ease-in-out infinite;
   }
 
   .vault-card:hover {
     border-color: hsl(var(--primary));
-    box-shadow: 0 0 24px hsla(142, 76%, 36%, 0.2);
+    box-shadow: 
+      0 0 30px hsla(180, 100%, 50%, 0.4),
+      0 0 60px hsla(280, 100%, 60%, 0.2),
+      inset 0 1px 0 hsla(180, 100%, 50%, 0.2);
+    transform: translateY(-2px);
   }
 
+  /* Risk Badges with Neon Glow */
   .risk-badge {
-    padding: 4px 8px;
+    padding: 4px 12px;
     border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid currentColor;
+    position: relative;
+    text-shadow: 0 0 10px currentColor;
   }
 
   .risk-safe {
-    background-color: hsla(142, 76%, 36%, 0.2);
+    background-color: hsla(150, 100%, 50%, 0.15);
     color: hsl(var(--success));
+    box-shadow: 0 0 15px hsla(150, 100%, 50%, 0.3);
   }
 
   .risk-caution {
-    background-color: hsla(38, 92%, 50%, 0.2);
+    background-color: hsla(45, 100%, 60%, 0.15);
     color: hsl(var(--warning));
+    box-shadow: 0 0 15px hsla(45, 100%, 60%, 0.3);
   }
 
   .risk-high {
-    background-color: hsla(0, 84%, 60%, 0.2);
+    background-color: hsla(0, 100%, 65%, 0.15);
     color: hsl(var(--danger));
+    box-shadow: 0 0 15px hsla(0, 100%, 65%, 0.3);
   }
 
+  /* Neon Buttons */
   .btn-primary {
-    background-color: hsl(var(--primary));
-    color: white;
-    border: none;
+    background: linear-gradient(
+      135deg,
+      hsl(180, 100%, 50%) 0%,
+      hsl(200, 100%, 60%) 100%
+    );
+    color: hsl(260, 40%, 5%);
+    border: 2px solid hsl(180, 100%, 50%);
     padding: 12px 24px;
     border-radius: 8px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 150ms;
+    transition: all 250ms;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+      0 0 20px hsla(180, 100%, 50%, 0.5),
+      0 4px 15px hsla(180, 100%, 50%, 0.3);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsla(180, 100%, 80%, 0.4),
+      transparent
+    );
+    transition: left 500ms;
+  }
+
+  .btn-primary:hover::before {
+    left: 100%;
   }
 
   .btn-primary:hover {
-    background-color: hsl(142, 76%, 32%);
+    background: linear-gradient(
+      135deg,
+      hsl(180, 100%, 60%) 0%,
+      hsl(200, 100%, 70%) 100%
+    );
+    box-shadow: 
+      0 0 30px hsla(180, 100%, 50%, 0.7),
+      0 0 60px hsla(180, 100%, 50%, 0.4),
+      0 4px 20px hsla(180, 100%, 50%, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
   }
 
   .btn-secondary {
-    background-color: transparent;
-    color: hsl(var(--text-muted));
-    border: 1px solid hsl(220, 13%, 20%);
+    background: transparent;
+    color: hsl(var(--primary));
+    border: 2px solid hsl(var(--primary));
     padding: 12px 24px;
     border-radius: 8px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 150ms;
+    transition: all 250ms;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    position: relative;
+    box-shadow: 
+      0 0 10px hsla(180, 100%, 50%, 0.2),
+      inset 0 0 10px hsla(180, 100%, 50%, 0.05);
+    text-shadow: 0 0 10px hsla(180, 100%, 50%, 0.5);
   }
 
   .btn-secondary:hover {
-    border-color: hsl(var(--primary));
-    color: hsl(var(--text));
+    background: hsla(180, 100%, 50%, 0.1);
+    border-color: hsl(var(--accent));
+    color: hsl(var(--accent));
+    box-shadow: 
+      0 0 20px hsla(320, 100%, 60%, 0.4),
+      inset 0 0 20px hsla(320, 100%, 60%, 0.1);
+    text-shadow: 0 0 15px hsla(320, 100%, 60%, 0.8);
+  }
+
+  /* Glowing Text Effect */
+  .glow-text {
+    text-shadow: 
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 30px currentColor;
+    animation: flicker 3s linear infinite;
+  }
+
+  /* Neon Divider */
+  .neon-divider {
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(180, 100%, 50%),
+      transparent
+    );
+    box-shadow: 0 0 10px hsl(180, 100%, 50%);
+  }
+
+  /* Cyber Panel */
+  .cyber-panel {
+    background: linear-gradient(
+      135deg,
+      hsla(260, 35%, 12%, 0.8) 0%,
+      hsla(260, 35%, 10%, 0.8) 100%
+    );
+    border: 2px solid hsla(180, 100%, 50%, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    box-shadow: 
+      0 4px 20px hsla(180, 100%, 50%, 0.15),
+      inset 0 1px 0 hsla(180, 100%, 50%, 0.1);
+  }
+
+  .cyber-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(180, 100%, 50%),
+      transparent
+    );
+  }
+
+  /* Floating Animation */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  .text-glow-strong {
+    text-shadow: 
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 30px currentColor;
+  }
+
+  .border-glow {
+    box-shadow: 0 0 10px currentColor;
+  }
+
+  .border-glow-strong {
+    box-shadow: 
+      0 0 10px currentColor,
+      0 0 20px currentColor;
   }
 }

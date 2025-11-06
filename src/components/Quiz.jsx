@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronRight, CheckCircle } from 'lucide-react';
+import { ChevronRight, CheckCircle, Zap, Target } from 'lucide-react';
 
 const questions = [
   {
@@ -107,24 +107,47 @@ export function Quiz({ onComplete }) {
 
   return (
     <div className="p-4 space-y-6">
+      <div className="cyber-panel border-accent/40 shadow-glow-pink">
+        <div className="flex items-center space-x-3 mb-4">
+          <Target className="text-accent animate-pulse-glow" size={28} />
+          <div>
+            <h1 className="text-xl font-bold bg-gradient-to-r from-accent to-neon-purple bg-clip-text text-transparent text-glow-strong uppercase tracking-wider">
+              Match Protocol
+            </h1>
+            <p className="text-xs text-text-muted" style={{ fontFamily: 'Courier New, monospace' }}>
+              &gt; Initializing_profile_scan.exe
+            </p>
+          </div>
+        </div>
+      </div>
+
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <span className="text-sm text-text-muted">
-            Question {currentQuestion + 1} of {questions.length}
+          <span className="text-sm text-text-muted font-bold uppercase tracking-wider" style={{ fontFamily: 'Courier New, monospace' }}>
+            Question {currentQuestion + 1} / {questions.length}
           </span>
-          <span className="text-sm text-text-muted">{Math.round(progress)}%</span>
+          <span className="text-sm text-primary font-bold text-glow">{Math.round(progress)}%</span>
         </div>
         
-        <div className="w-full bg-surface rounded-full h-2">
+        <div className="w-full bg-surface/50 rounded-full h-3 border border-primary/30 overflow-hidden shadow-card">
           <div 
-            className="bg-primary h-2 rounded-full transition-all duration-300"
+            className="bg-gradient-to-r from-primary via-neon-purple to-accent h-3 rounded-full transition-all duration-500 shadow-glow relative"
             style={{ width: `${progress}%` }}
-          />
+          >
+            <div className="absolute inset-0 bg-grid-pattern opacity-20"></div>
+          </div>
         </div>
       </div>
 
       <div className="space-y-6">
-        <h2 className="text-xl font-bold">{question.question}</h2>
+        <div className="cyber-panel border-primary/40">
+          <div className="flex items-center space-x-2 mb-4">
+            <Zap className="text-primary animate-pulse-glow" size={20} />
+            <h2 className="text-xl font-bold text-primary text-glow uppercase tracking-wider">
+              {question.question}
+            </h2>
+          </div>
+        </div>
         
         <div className="space-y-3">
           {question.options.map((option) => {
@@ -136,19 +159,28 @@ export function Quiz({ onComplete }) {
               <button
                 key={option.value}
                 onClick={() => handleAnswer(option.value)}
-                className={`w-full text-left p-4 rounded-lg border transition-all ${
+                className={`w-full text-left p-4 rounded-lg border-2 transition-all duration-300 relative overflow-hidden group ${
                   isSelected
-                    ? 'border-primary bg-primary/10'
-                    : 'border-gray-700 bg-surface hover:border-gray-600'
+                    ? 'border-primary bg-primary/10 shadow-glow'
+                    : 'border-primary/20 bg-surface/50 hover:border-primary/50 hover:bg-primary/5'
                 }`}
               >
-                <div className="flex items-start justify-between">
+                {/* Hover glow effect */}
+                <div className={`absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-accent/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${isSelected ? 'opacity-50' : ''}`}></div>
+                
+                <div className="flex items-start justify-between relative z-10">
                   <div className="flex-1">
-                    <div className="flex items-center space-x-3">
-                      <span className="font-medium">{option.label}</span>
-                      {isSelected && <CheckCircle size={16} className="text-primary" />}
+                    <div className="flex items-center space-x-3 mb-2">
+                      <span className={`font-bold uppercase tracking-wider ${isSelected ? 'text-primary text-glow' : 'text-text'}`}>
+                        {option.label}
+                      </span>
+                      {isSelected && (
+                        <CheckCircle size={18} className="text-primary animate-pulse-glow" strokeWidth={3} />
+                      )}
                     </div>
-                    <p className="text-sm text-text-muted mt-1">{option.description}</p>
+                    <p className="text-sm text-text-muted" style={{ fontFamily: 'Courier New, monospace' }}>
+                      {option.description}
+                    </p>
                   </div>
                 </div>
               </button>
@@ -160,14 +192,14 @@ export function Quiz({ onComplete }) {
           <button
             onClick={handleNext}
             disabled={!canProceed}
-            className={`w-full flex items-center justify-center space-x-2 py-3 px-4 rounded-lg font-medium transition-all ${
+            className={`w-full flex items-center justify-center space-x-2 py-4 px-4 rounded-lg font-bold transition-all uppercase tracking-wider ${
               canProceed
-                ? 'bg-primary text-white hover:bg-primary/90'
-                : 'bg-gray-700 text-gray-400 cursor-not-allowed'
+                ? 'btn-primary'
+                : 'bg-surface/50 text-text-muted cursor-not-allowed border-2 border-primary/20'
             }`}
           >
-            <span>{currentQuestion === questions.length - 1 ? 'Complete Quiz' : 'Next Question'}</span>
-            <ChevronRight size={16} />
+            <span>{currentQuestion === questions.length - 1 ? 'Complete Protocol' : 'Next Question'}</span>
+            <ChevronRight size={18} className={canProceed ? '' : 'opacity-50'} />
           </button>
         )}
       </div>

@@ -54,9 +54,23 @@ function App() {
   };
 
   return (
-    <div className="frame-container">
+    <div className="frame-container relative">
+      {/* Decorative corner accents */}
+      <div className="fixed top-0 left-0 w-32 h-32 pointer-events-none opacity-30 z-0">
+        <div className="absolute top-0 left-0 w-full h-full border-t-2 border-l-2 border-primary/50 rounded-tl-3xl"></div>
+      </div>
+      <div className="fixed top-0 right-0 w-32 h-32 pointer-events-none opacity-30 z-0">
+        <div className="absolute top-0 right-0 w-full h-full border-t-2 border-r-2 border-accent/50 rounded-tr-3xl"></div>
+      </div>
+      <div className="fixed bottom-0 left-0 w-32 h-32 pointer-events-none opacity-30 z-0">
+        <div className="absolute bottom-0 left-0 w-full h-full border-b-2 border-l-2 border-neon-purple/50 rounded-bl-3xl"></div>
+      </div>
+      <div className="fixed bottom-0 right-0 w-32 h-32 pointer-events-none opacity-30 z-0">
+        <div className="absolute bottom-0 right-0 w-full h-full border-b-2 border-r-2 border-primary/50 rounded-br-3xl"></div>
+      </div>
+
       <Header activeTab={activeTab} onTabChange={setActiveTab} />
-      <main className="min-h-screen pb-20">
+      <main className="min-h-screen pb-20 relative z-10">
         {renderContent()}
       </main>
     </div>
